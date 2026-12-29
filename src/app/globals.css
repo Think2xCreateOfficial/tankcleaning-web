@@ -1,0 +1,95 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy: #06274B;
+  --color-navy-deep: #041B35;
+  --color-brand-blue: #005BAA;
+  --color-primary-blue: #007BC5;
+  --color-water-cyan: #00A9E8;
+  --color-ice-blue: #EDF8FF;
+  --color-card-tint: #E9F5FE;
+
+  --font-heading: "Manrope Variable", system-ui, -apple-system, sans-serif;
+  --font-sans: "Inter Variable", system-ui, -apple-system, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 84px;
+}
+
+body {
+  background-color: #ffffff;
+  color: #162336;
+  font-family: var(--font-sans);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4,
+.font-heading {
+  font-family: var(--font-heading);
+}
+
+@keyframes fadeInOnly {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-hero-bg {
+  animation: fadeInOnly 0.45s ease-out both;
+}
+
+.animate-hero-in {
+  animation: fadeSlideUp 0.48s cubic-bezier(0.22, 1, 0.36, 1) 0.05s both;
+}
+
+.animate-hero-stagger {
+  animation: fadeSlideUp 0.52s cubic-bezier(0.22, 1, 0.36, 1) 0.14s both;
+}
+
+.animate-hero-tech {
+  animation: fadeSlideUp 0.58s cubic-bezier(0.22, 1, 0.36, 1) 0.18s both;
+}
+
+.animate-hero-form {
+  animation: fadeSlideUp 0.52s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-hero-bg,
+  .animate-hero-in,
+  .animate-hero-stagger,
+  .animate-hero-tech,
+  .animate-hero-form {
+    animation: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
+}
